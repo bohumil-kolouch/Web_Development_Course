@@ -1,0 +1,77 @@
+import math
+
+class Category():
+    def __init__(self, name):
+        self.name = name
+        self.ledger = []
+
+    def deposit(self, amount, description=None):
+        self.ledger.append({'amount': amount, 'description': description or ''})
+
+    def withdraw(self, amount, description=None):
+        if self.check_funds(amount):
+            self.ledger.append({'amount': -amount, 'description': description or ''})
+            return True
+        return False
+
+    def get_balance(self):
+        return sum(item['amount'] for item in self.ledger)
+
+    def transfer(self, amount, category):
+        if self.check_funds(amount):
+            self.withdraw(amount, f'Transfer to {category.name}')
+            category.deposit(amount, f'Transfer from {self.name}')
+            return True
+        return False
+
+    def check_funds(self, amount):
+        return self.get_balance() >= amount
+
+    def __str__(self):
+        title = f'{self.name:*^30}\n'
+        table = ''.join([f'{item["description"][:23]:23}{item["amount"]:>7.2f}\n' for item in self.ledger])
+        total = f'Total: {self.get_balance():.2f}'
+        return title + table + total
+
+
+def create_spend_chart(categories):
+    total_spent = sum(sum(-item['amount'] for item in category.ledger if item['amount'] < 0) for category in categories)
+    
+    percentages = {
+        category.name: math.floor(sum(-item['amount'] for item in category.ledger if item['amount'] < 0) / total_spent * 10) * 10 
+        for category in categories
+    }
+
+    chart = 'Percentage spent by category\n'
+    
+    for i in range(100, -1, -10):
+        line = f'{i:>3}| ' + ''.join(['o  ' if percentages[category.name] >= i else '   ' for category in categories]) + '\n'
+        chart += line
+
+    chart += '    ' + '-' * (len(categories) * 3 + 1) + '\n'
+
+    max_len_category = max(len(category.name) for category in categories)
+    
+    for i in range(max_len_category):
+        line = '     ' + '  '.join(
+            [(category.name[i] if i < len(category.name) else ' ') for category in categories])
+        chart += line + '  \n'
+    return chart.rstrip() + '  '
+
+# Testing
+food = Category('Food')
+clothing = Category('Clothing')
+entertainment = Category('Entertainment')
+categories = [food, clothing, entertainment]
+
+food.deposit(500, 'my first deposit')
+food.withdraw(250, 'groceries')
+food.transfer(50, entertainment)
+food.withdraw(50, 'eating out')
+clothing.deposit(500, 'deposit')
+clothing.withdraw(250, 'new dress')
+clothing.withdraw(50, 'hiking shoes')
+
+print(food)
+chart = create_spend_chart(categories)
+print(chart)

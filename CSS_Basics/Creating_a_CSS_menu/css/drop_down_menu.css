@@ -1,0 +1,116 @@
+body{
+background: #184352;
+}
+
+.wrap {
+top: 0;
+left: 0;
+height: auto;
+width: 1008;
+}
+
+.smile_container{
+width: 60px;
+height: 60px;
+margin-top: 20px;
+border: 3px solid black;
+border-radius: 5%;
+}
+
+.square{
+background-image: url("../icons/icons.png");
+background-size: auto 100%;
+color: #fff;
+width: 50px;
+height: 50px;
+margin: 5px;
+border: 1px solid black;
+border-radius: 25%;
+cursor: pointer;
+transition: transform .5s ease-in-out;
+}
+
+.square:hover{
+background-image: url("../icons/icons2.png");
+transform: scale(.5);
+animation-name: race;
+animation-duration: 5s;
+animation-iteration-count: infinite;
+animation-timing-function: cubic-bezier(2.5, .0, .3,2);
+}
+
+@keyframes race{
+0%, 100% {
+    transform: translateX(0px);
+    background-image: url("../icons/icons.png");
+    }
+50%{
+    transform: translateX(400px);
+    background-image: url("../icons/icons2.png");
+    }
+}
+
+
+
+
+
+.menu-container {
+top: 100px;
+left: 0;
+position: absolute;
+width: 1008;
+background-color: #184352;
+}
+
+.menu {
+font: bold 12px/18px sans-serif;
+text-align: center;
+display: inline;
+margin: 0;
+padding: 0;
+list-style: none;
+}
+
+.menu li {
+color: #B3B3B3;
+display: inline-block;
+margin-right: -2px;
+position: relative;
+padding: 12px 40px;
+border: 1px solid #9D9FA2;
+border-radius: 1.5px;
+background-color: #387593;
+cursor: pointer;
+}
+
+.menu li:hover {
+background-color: #5EAFDF;
+color: #fff;
+}
+
+.menu li:hover ul{
+display: block;
+opacity: 1;
+visibility: visible;
+}
+
+.submenu {
+padding: 0;
+left: 0;
+position: absolute;
+top: 43.5px;
+width: 125.5px;
+opacity: 0;
+visibility: hidden;
+}
+
+.submenu li{
+background-color: #387593;
+display: block;
+color: #B3B3B3;
+}       
+
+.submenu li:hover{
+color: #fff;
+background-color: #5EAFDF;
+}

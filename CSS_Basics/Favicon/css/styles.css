@@ -1,0 +1,37 @@
+body {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f4f4;
+    margin: 0;
+  }
+  
+  .box {
+    width: 150px;
+    height: 150px;
+    border: 2px solid #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    background-color: #fff;
+    border-radius: 10px;
+  }
+  
+  .favicon {
+    width: 48px;
+    height: 48px;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .box:hover .favicon {
+    animation: bounce 0.6s ease infinite;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  

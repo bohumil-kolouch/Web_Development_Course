@@ -1,0 +1,329 @@
+html, body{
+    width: 100vw;
+    background-color: beige;
+    padding: 1%;
+    color: rgb(5, 14, 60);
+    font-family: Arial, sans-serif;
+    font-size: medium;
+}
+
+.whole_body{
+    width: 80%;
+    margin: 20px auto;
+    background-color:blanchedalmond;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+#top_logo{
+    width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#Win10upgradeLogo{
+    width: 100%;
+    height: 250px;
+    border-radius: 50% / 50%;
+    overflow: hidden;
+}
+
+#above_bar{
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+nav a{ text-decoration: none;
+    color: rgb(5, 14, 60);
+}
+
+nav>ul{
+    font-size: 30px;
+    display: flex;
+    height: 100%;
+    background-color: lightgrey;
+    border: 1px black solid;
+    
+    justify-content: space-evenly;
+}
+
+nav>ul>li{
+    list-style-type: none;
+    color: rgb(5, 14, 60);
+    font-weight: 600;
+    
+}
+
+h1{
+    text-align: center;
+}
+
+h2{
+    text-align: center;
+}
+.move{
+    margin-bottom: 50px;
+}
+
+#makeinline{
+    display: inline-flex;
+    justify-content: space-evenly;
+}
+
+.width40{
+    width: 40%;
+}
+
+#win11{
+    width: 100%;
+    height: 100%;
+}
+
+.above-form{
+    text-align: center;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0.5rem 0;
+}
+
+label input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+input[type="submit"]
+    {
+        background-color: beige;
+        color: rgb(5, 14, 60);
+        font-weight: bold;
+    }
+
+#submit{
+    margin: 30px auto;
+}
+
+.footer{
+    width: 100%;
+    display: flex;
+}
+
+#TandC{
+    width: 30%;
+    text-align: left;
+}
+
+#copyright{
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#site{
+    width: 30%;
+    text-align: right;
+}
+
+/* ===================== Lightbox (scoped) ===================== */
+/* Sits inside the Gallery container so width matches. :contentReference[oaicite:2]{index=2} */
+
+#lightbox-block { margin: 0 auto; }
+
+/* Thumbnails: exactly 4 fit within the gallery width (no overflow) */
+#lightbox-block .row{
+  display: flex;
+  flex-wrap: nowrap;              /* keep one row */
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 14px;                      /* 3 gaps = 42px total */
+  margin: 0 0 16px 0;
+}
+
+/* Each column takes exactly 1/4 of the row minus the gaps */
+#lightbox-block .row > .column{
+  padding: 0;
+  width: auto;
+  flex: 0 0 calc((100% - 42px) / 4);  /* container-based sizing */
+}
+
+/* Images fill their column; no viewport units here */
+#lightbox-block .row > .column img{
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+#lightbox-block img.hover-shadow { transition: 0.3s; }
+#lightbox-block .hover-shadow:hover {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2),
+              0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+/* Modal overlay */
+#lightbox-block .modal{
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  padding-top: 80px;
+  background-color: rgba(0,0,0,0.95);
+  overflow: auto;
+}
+
+/* Constrain modal to the same visual width as Gallery (80% of 80vw = 64vw) */
+#lightbox-block .modal-shell{
+  width: 64vw;
+  margin: 0 auto;
+  max-width: 1200px; /* optional cap */
+}
+
+/* Modal content */
+#lightbox-block .modal-content{
+  position: relative;
+  background: #e6e6e6;
+  margin: 0 auto;
+  padding: 0;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  text-align: center; /* centers the inline-block columns below */
+}
+
+/* Close button */
+#lightbox-block .close{
+  color: white;
+  position: absolute;
+  top: 10px;
+  right: 25px;
+  font-size: 35px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#lightbox-block .close:hover{ color: #999; }
+
+/* Slides */
+#lightbox-block .mySlides{ 
+    display: none;
+    line-height: 0;     /* removes baseline gap */
+}
+
+#lightbox-block .mySlides img {
+  display: block;               /* inline images create baseline gap */
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+}
+
+/* Prev/Next */
+#lightbox-block .prev, 
+#lightbox-block .next{
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  -webkit-user-select: none;
+  user-select: none;
+  transform: translateY(-50%);
+}
+#lightbox-block .next{ right: 0; border-radius: 3px 0 0 3px; }
+#lightbox-block .prev{ left: 0; border-radius: 0 3px 3px 0; }
+#lightbox-block .prev:hover, 
+#lightbox-block .next:hover{ background: rgba(0,0,0,0.5); }
+
+/* Number text */
+#lightbox-block .numbertext{
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* Caption */
+#lightbox-block .caption-container{
+  text-align: center;
+  background-color: black;
+  padding: 2px 16px;
+  color: white;
+}
+
+/* Modal thumbnail strip (inside modal) */
+#lightbox-block .modal-content > .column{
+  display: inline-block;
+  padding: 4px;
+  width: auto;
+  vertical-align: top;
+}
+
+#lightbox-block .modal-content > .column .demo{
+  display: block;
+  width: 90px;     /* adjust to taste */
+  height: auto;
+  opacity: 0.8;
+}
+#lightbox-block .modal-content > .column .demo:hover,
+#lightbox-block .modal-content > .column .demo.active{
+  opacity: 1;
+}
+
+/* Responsiveness */
+@media (max-width: 800px){
+  #lightbox-block .row{ flex-wrap: wrap; }
+  #lightbox-block .row > .column{ flex: 0 0 calc((100% - 14px) / 2); } /* 2 per row */
+}
+@media (max-width: 480px){
+  #lightbox-block .row > .column{ flex: 0 0 100%; } /* 1 per row */
+}
+  #lightbox-block .modal-shell{
+    width: 90vw;   /* relax width on very small screens */
+  }
+
+/* Keep the slide image from being too tall on small screens */
+#lightbox-block .mySlides {
+  line-height: 0;             /* (keeps the no-gap fix) */
+  margin: 0;
+  padding: 0;
+}
+
+#lightbox-block .mySlides img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Fit inside the viewport height, leaving room for caption + thumbs */
+  max-height: calc(100dvh - 220px);
+  object-fit: contain;
+}
+
+/* Let the modal content itself never exceed the viewport height */
+#lightbox-block .modal-content {
+  max-height: 92dvh;
+  overflow: auto;             /* if anything exceeds, allow gentle scroll */
+}
+
+/* Tighter fit on very small screens */
+@media (max-width: 680px) {
+  #lightbox-block .modal-shell { width: 90vw; }
+  #lightbox-block .mySlides img {
+    max-height: calc(100dvh - 260px); /* a bit more headroom on phones */
+  }
+}
+
+/* ===================== End Lightbox ===================== */
