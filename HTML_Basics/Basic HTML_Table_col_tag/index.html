@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>Col Tag Example</title>
+    <style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    col.col1 {
+        background-color: #f2f2f2;
+        width: 30%;
+    }
+    col.col2 {
+        background-color: #d9edf7;
+        width: 40%;
+    }
+    col.col3 {
+        background-color: #dff0d8;
+        width: 30%;
+    }
+    td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: center;
+    }
+    </style>
+    </head>
+<body>
+
+<h1>Table with Styled Columns</h1>
+
+<table>
+    <colgroup>
+        <col class="col1">
+        <col class="col2">
+        <col class="col3">
+    </colgroup>
+    <tr>
+        <td>Column 1</td>
+        <td>Column 2</td>
+        <td>Column 3</td>
+    </tr>
+    <tr>
+        <td>Apple</td>
+        <td>Banana</td>
+        <td>Cherry</td>
+    </tr>
+</table>
+
+</body>
+</html>
